@@ -23,14 +23,14 @@ importers:
   packages/frontend:
     dependencies:
       '@classicy/appearance-platinum':
-        specifier: ^3.7.0
-        version: 3.7.0(@classicy/classicy@3.7.0(@svta/cml-cta@1.0.6(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0))(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0)(@types/dlv@1.1.5)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^3.8.0
+        version: 3.8.0(@classicy/classicy@3.8.0(@svta/cml-cta@1.0.6(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0))(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0)(@types/dlv@1.1.5)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@classicy/appearance-system7':
-        specifier: ^3.7.0
-        version: 3.7.0(@classicy/classicy@3.7.0(@svta/cml-cta@1.0.6(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0))(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0)(@types/dlv@1.1.5)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^3.8.0
+        version: 3.8.0(@classicy/classicy@3.8.0(@svta/cml-cta@1.0.6(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0))(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0)(@types/dlv@1.1.5)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@classicy/classicy':
-        specifier: ^3.7.0
-        version: 3.7.0(@svta/cml-cta@1.0.6(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0))(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0)(@types/dlv@1.1.5)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^3.8.0
+        version: 3.8.0(@svta/cml-cta@1.0.6(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0))(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0)(@types/dlv@1.1.5)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@msgpack/msgpack':
         specifier: ^3.1.3
         version: 3.1.3
@@ -48,7 +48,7 @@ importers:
         version: 2.6.4
       maplibre-gl:
         specifier: ^6.19.0
-        version: 6.19.0(@types/react@19.3.0)(immer@11.2.10)(react@19.3.1)
+        version: 6.19.0(@types/react@19.3.0)(immer@11.2.14)(react@19.3.1)
       pmtiles:
         specifier: ^4.4.1
         version: 4.5.0
@@ -152,22 +152,22 @@ packages:
   '@bufbuild/protobuf@2.14.0':
     resolution: {integrity: sha512-C3UGsiCwSprE2NKIIFA3hCDlpXTMCAXRZuEVp88L1GY36Y41+rYL5fryE+nOFhp4p4JPQvdV8PQ4DWgHgeTE+w==}
 
-  '@classicy/appearance-platinum@3.7.0':
-    resolution: {integrity: sha512-6b/HDqRJxue7hOk2L1rvS83bH5Co26rFuaN5BoU1WqDXtZO1M+wawFup1Q26DQvR6l31QPHmQ7yL5COTqLHvJw==}
+  '@classicy/appearance-platinum@3.8.0':
+    resolution: {integrity: sha512-9lAxg6LRKPWW5dG+iPRD/sTMD5K8kxCrexbfltrpiC5p8pOi1CrTNn/RGLETHzCP4TgfPxB49/m+X+vxoxgw6g==}
     peerDependencies:
-      '@classicy/classicy': ^3.7.0
+      '@classicy/classicy': ^3.8.0
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
 
-  '@classicy/appearance-system7@3.7.0':
-    resolution: {integrity: sha512-RE+o8blVkIaOm6+DJ0gkV43DIg+Ki578Q5ZuwCjwXAoW3yc4gAH8QvrQQth9t9OWtrxWl8Bp3X9hGt1uPiDYVA==}
+  '@classicy/appearance-system7@3.8.0':
+    resolution: {integrity: sha512-xFO5Esv9M3BY+Ozfmvfw2cnQbmDFfGaxu1+ufGMgD1e1jrbqgpWhkay2ZxxSAS/YIReM+2iH8DX5ch7prpLBfw==}
     peerDependencies:
-      '@classicy/classicy': ^3.7.0
+      '@classicy/classicy': ^3.8.0
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
 
-  '@classicy/classicy@3.7.0':
-    resolution: {integrity: sha512-IfQVaxdDaNmiB9Zx+IM6QJTGHl2InmAvrP5fneoZm8Lu79c9g5mp5nvM6bqZuFUTDtXeqtH9K+ZmghRvMzAv3w==}
+  '@classicy/classicy@3.8.0':
+    resolution: {integrity: sha512-khjoQVek7YoavZvcvRnBITadn4GeZa6Wp+XfHGftysYW76++NPJMen5Tkw3R5jTJSnzgBXuVrrjix5pgym54nA==}
     peerDependencies:
       '@types/react': ^18.0.0 || ^19.0.0
       react: ^18.0.0 || ^19.0.0
@@ -722,8 +722,8 @@ packages:
   '@types/howler@2.2.13':
     resolution: {integrity: sha512-40+EBjqIHHrC4VShlz/7i0lBUsE3QkgzZinQQji74Hd8sBkJZUBaT7LWFLK6rcabsDOOQpoMbEJvtaFQwxOu/g==}
 
-  '@types/lodash@4.17.27':
-    resolution: {integrity: sha512-VenMRv/eKNrspX9v3H4dbmjsrnCOYdYBG3kxXKk3dG6X+urBGcj2Prww3xw1U5K4FV/mE4h5GbWd0szEKf+9ew==}
+  '@types/lodash@4.17.28':
+    resolution: {integrity: sha512-2iP9dTMtHQOGZq086o7CyIVz5h3hCS7xqG1dZg3hfbxqcB5/ZaFD+vOp9ebR8YlbCQr84OQjBiv/qgITjHSrYA==}
 
   '@types/node@26.6.6':
     resolution: {integrity: sha512-MzQj+8Kx3XI40OmUAE6Qoh58ZMNstNNMwn2nfd3qWsfe7nDNSqJNzes4njhz6AHwrSHOffSLwXU6yb474Q4aog==}
@@ -1093,8 +1093,8 @@ packages:
   immediate@3.0.6:
     resolution: {integrity: sha512-XXOFtyqDjNDAQxVfYxuF7g9Il/IbWmmlQg2MYKOH8ExIT1qg6xc4zyS3HaEEATgs1btfzxq15ciUiY7gjSXRGQ==}
 
-  immer@11.2.10:
-    resolution: {integrity: sha512-pzANBj+0A9u+prdhBJ14DVi44vCvVUQzBa8DKt6I0AMCokPHtt722BK9IX5bFC70xUSU9TnzLRIJLTGqIzjEFw==}
+  immer@11.2.14:
+    resolution: {integrity: sha512-Xujh/D+NWN1mM/eJb30ASOOTrI74DA6BV+SdkvfeIvHt8Pk70h0lP5l4LRIvBcEujxbw7LbVTFvcxgGg6pgvKA==}
 
   immutable@5.1.9:
     resolution: {integrity: sha512-m8nVez3rwrgmWxtLMt1ZYXB2Lv7OKYn/disyxAlSDYAlKSlFoPPfIAmAM/M5xqL4m4C/wAPw7S2/CNaUii1Hxg==}
@@ -1835,20 +1835,20 @@ snapshots:
 
   '@bufbuild/protobuf@2.14.0': {}
 
-  '@classicy/appearance-platinum@3.7.0(@classicy/classicy@3.7.0(@svta/cml-cta@1.0.6(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0))(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0)(@types/dlv@1.1.5)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@classicy/appearance-platinum@3.8.0(@classicy/classicy@3.8.0(@svta/cml-cta@1.0.6(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0))(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0)(@types/dlv@1.1.5)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@classicy/classicy': 3.7.0(@svta/cml-cta@1.0.6(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0))(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0)(@types/dlv@1.1.5)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@classicy/classicy': 3.8.0(@svta/cml-cta@1.0.6(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0))(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0)(@types/dlv@1.1.5)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       zod: 4.6.7
 
-  '@classicy/appearance-system7@3.7.0(@classicy/classicy@3.7.0(@svta/cml-cta@1.0.6(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0))(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0)(@types/dlv@1.1.5)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@classicy/appearance-system7@3.8.0(@classicy/classicy@3.8.0(@svta/cml-cta@1.0.6(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0))(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0)(@types/dlv@1.1.5)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@classicy/classicy': 3.7.0(@svta/cml-cta@1.0.6(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0))(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0)(@types/dlv@1.1.5)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@classicy/classicy': 3.8.0(@svta/cml-cta@1.0.6(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0))(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0)(@types/dlv@1.1.5)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@classicy/classicy@3.7.0(@svta/cml-cta@1.0.6(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0))(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0)(@types/dlv@1.1.5)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@classicy/classicy@3.8.0(@svta/cml-cta@1.0.6(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0))(@svta/cml-structured-field-values@1.1.3(@svta/cml-utils@1.5.0))(@svta/cml-utils@1.5.0)(@types/dlv@1.1.5)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@analytics/google-tag-manager': 0.6.0
       '@noble/hashes': 2.4.0
@@ -1859,7 +1859,7 @@ snapshots:
       classnames: 2.5.1
       he: 1.2.0
       howler: 2.2.4
-      immer: 11.2.10
+      immer: 11.2.14
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       react-json-tree: 0.20.1(@types/react@19.3.0)(react@19.3.1)
@@ -1867,7 +1867,7 @@ snapshots:
       screenfull: 6.0.2
       use-analytics: 1.1.0(react@19.3.1)
       zod: 4.6.7
-      zustand: 5.1.0(@types/react@19.3.0)(immer@11.2.10)(react@19.3.1)
+      zustand: 5.1.0(@types/react@19.3.0)(immer@11.2.14)(react@19.3.1)
     optionalDependencies:
       '@types/react': 19.3.0
     transitivePeerDependencies:
@@ -2276,7 +2276,7 @@ snapshots:
 
   '@types/howler@2.2.13': {}
 
-  '@types/lodash@4.17.27': {}
+  '@types/lodash@4.17.28': {}
 
   '@types/node@26.6.6':
     dependencies:
@@ -2566,7 +2566,7 @@ snapshots:
 
   immediate@3.0.6: {}
 
-  immer@11.2.10: {}
+  immer@11.2.14: {}
 
   immutable@5.1.9: {}
 
@@ -2693,7 +2693,7 @@ snapshots:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  maplibre-gl@6.19.0(@types/react@19.3.0)(immer@11.2.10)(react@19.3.1):
+  maplibre-gl@6.19.0(@types/react@19.3.0)(immer@11.2.14)(react@19.3.1):
     dependencies:
       '@mapbox/point-geometry': 1.1.0
       '@mapbox/tiny-sdf': 2.3.0
@@ -2713,7 +2713,7 @@ snapshots:
       potpack: 2.1.0
       quickselect: 3.0.0
       tinyqueue: 3.0.0
-      zustand: 5.1.0(@types/react@19.3.0)(immer@11.2.10)(react@19.3.1)
+      zustand: 5.1.0(@types/react@19.3.0)(immer@11.2.14)(react@19.3.1)
     transitivePeerDependencies:
       - '@types/react'
       - immer
@@ -2831,7 +2831,7 @@ snapshots:
 
   react-base16-styling@0.10.1:
     dependencies:
-      '@types/lodash': 4.17.27
+      '@types/lodash': 4.17.28
       color: 5.0.3
       csstype: 3.2.4
       lodash-es: 4.18.1
@@ -2852,7 +2852,7 @@ snapshots:
 
   react-json-tree@0.20.1(@types/react@19.3.0)(react@19.3.1):
     dependencies:
-      '@types/lodash': 4.17.27
+      '@types/lodash': 4.17.28
       '@types/react': 19.3.0
       react: 19.3.1
       react-base16-styling: 0.10.1
@@ -3191,8 +3191,8 @@ snapshots:
 
   zod@4.6.7: {}
 
-  zustand@5.1.0(@types/react@19.3.0)(immer@11.2.10)(react@19.3.1):
+  zustand@5.1.0(@types/react@19.3.0)(immer@11.2.14)(react@19.3.1):
     optionalDependencies:
       '@types/react': 19.3.0
-      immer: 11.2.10
+      immer: 11.2.14
       react: 19.3.1
