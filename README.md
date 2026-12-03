@@ -8,7 +8,7 @@ A project to collect multimedia from the September 11 attacks and synchronize it
 
 ## About
 
-This repository is the **version 2** rewrite of 911realtime.org: a Mac OS 8-style desktop, built on the [Classicy](https://www.npmjs.com/package/classicy) component library, that presents synchronized period media inside a nostalgic, era-appropriate interface. It is a pnpm monorepo:
+This repository is the **version 2** rewrite of 911realtime.org: a Webtop (or Web-based Desktop Environment), built on the [Classicy](https://www.npmjs.com/package/classicy) component library, that presents synchronized period media inside a nostalgic, era-appropriate interface. It is a pnpm monorepo:
 
 | Package | Description |
 |---|---|
@@ -49,7 +49,7 @@ Other root scripts:
 
 ### Local vs. published Classicy
 
-The frontend depends on the published Classicy packages by default: the core, `@classicy/classicy`, and the Platinum look, `@classicy/appearance-platinum`, always at the same version. If you are also developing Classicy itself, you can link a local build of both. Build the checkout first (`pnpm build` at its root, then `pnpm exec vite build` in `packages/appearance/platinum`), then, from `packages/frontend`:
+The frontend depends on the published Classicy packages by default: the core, `@classicy/classicy`, and the Appearance Packages, always at the same version. If you are also developing Classicy itself, you can link a local build of both. Build the checkout first (`pnpm build` at its root, then `pnpm exec vite build` in `packages/appearance/platinum`), then, from `packages/frontend`:
 
 ```sh
 pnpm use:local       # link ../../../classicy (or $CLASSICY_DIR) and its Platinum package
@@ -60,8 +60,8 @@ pnpm use:published   # remove both links and install from npm
 
 The desktop includes the following apps. Click any desktop icon or use the Apple menu to open them.
 
-### Finder
-The classic Mac OS file browser for the desktop's virtual file system. Double-click **Macintosh HD** to browse into **Documents**, which holds 49 archived newspaper front pages from September 11, 2001 and a photo archive from the International Center of Photography.
+### Finder/Windows Explorer
+The file browser for the desktop's virtual file system. Double-click **Macintosh HD** or **C:** to browse into **Documents**, which holds 49 archived newspaper front pages from September 11, 2001 and a photo archive from the International Center of Photography.
 
 ### PDF Viewer
 Opens PDF documents in place — used to read the archived newspaper front pages under Documents → Newspapers.
@@ -73,7 +73,7 @@ Opens image files in place — used to view the International Center of Photogra
 A QuickTime-style movie player for video files opened from the Finder.
 
 ### Browser
-A retro web browser powered by the [TimeMachine Web Proxy](https://hub.docker.com/r/robbiebyrd/time-machine-proxy). Fetches archived snapshots of websites from the Wayback Machine and renders them in a Mac OS 8-style browser window with back/forward navigation, visited-link memory, and a favorites bar.
+A retro web browser powered by the [TimeMachine Web Proxy](https://hub.docker.com/r/robbiebyrd/time-machine-proxy). Fetches archived snapshots of websites from the Wayback Machine and renders them in a web-browser app with back/forward navigation, visited-link memory, and a favorites bar.
 
 **Requires the TimeMachine proxy** — see [TimeMachine Proxy Setup](#timemachine-proxy-setup) below.
 
