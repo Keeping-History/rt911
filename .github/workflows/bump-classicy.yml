@@ -4,13 +4,14 @@ name: Bump classicy
 # packages/frontend/package.json's version ranges) and, if it actually changed,
 # land it on `main` so the deployed frontend picks it up.
 #
-# Classicy 3 ships as three npm packages released together at the same version:
-# the core, `@classicy/classicy` (the unscoped `classicy` package stopped at
-# 2.x), and the two looks this app loads, `@classicy/appearance-platinum` and
-# `@classicy/appearance-system7`, whose peer ranges are `^<core version>`.
-# The three publish one after another (the core last: during 3.7.0, Platinum
+# Classicy 3 ships as several npm packages released together at the same
+# version: the core, `@classicy/classicy` (the unscoped `classicy` package
+# stopped at 2.x), and the three looks this app loads,
+# `@classicy/appearance-platinum`, `@classicy/appearance-system7` and
+# `@classicy/appearance-windows98`, whose peer ranges are `^<core version>`.
+# They publish one after another (the core last: during 3.7.0, Platinum
 # and System 7 were `latest` while the core was still 3.6.0), so a dispatch can
-# run mid-publish. The "Wait for npm" step below polls until all three agree
+# run mid-publish. The "Wait for npm" step below polls until all four agree
 # (and serve the dispatched version) before
 # `pnpm bump:classicy` updates them in one command, and the "Check lockstep"
 # step refuses a bump that leaves any of them (installed version or written
@@ -110,15 +111,15 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
-      - name: Wait for npm to serve one version for all three packages
+      - name: Wait for npm to serve one version for all four packages
         env:
           TAG: ${{ github.event.client_payload.tag }}
         run: |
-          # The three packages publish one after another (the core last), so a
+          # The four packages publish one after another (the core last), so a
           # dispatch can run mid-publish with one still missing. Every package
           # `bump:classicy` names must also be in pnpm-workspace.yaml's
           # minimumReleaseAgeExclude, or pnpm's release-age gate holds it back. `pnpm bump:classicy`
-          # uses `--latest`, so the real requirement is that the three
+          # uses `--latest`, so the real requirement is that the four
           # `dist-tags.latest` values agree (a newer release may already be
           # latest by the time an older dispatch runs, which is fine). When a
           # tag was dispatched (e.g. v3.7.0), every package must also serve that
@@ -126,7 +127,7 @@ jobs:
           # local tests).
           WAIT_ATTEMPTS="${WAIT_ATTEMPTS:-30}"
           WAIT_INTERVAL="${WAIT_INTERVAL:-20}"
-          pkgs="@classicy/classicy @classicy/appearance-platinum @classicy/appearance-system7"
+          pkgs="@classicy/classicy @classicy/appearance-platinum @classicy/appearance-system7 @classicy/appearance-windows98"
           target="${TAG#v}"
           detail=""
           for attempt in $(seq 1 "$WAIT_ATTEMPTS"); do
@@ -147,26 +148,26 @@ jobs:
               if [ -z "$common" ]; then common="$latest"; elif [ "$latest" != "$common" ]; then agree=0; fi
             done
             if [ "$agree" = 1 ] && [ "$served" = 1 ]; then
-              echo "::notice::All three Classicy packages have latest $common${target:+ and serve $target}; the bump PR will carry $common (attempt $attempt)"
+              echo "::notice::All four Classicy packages have latest $common${target:+ and serve $target}; the bump PR will carry $common (attempt $attempt)"
               exit 0
             fi
             echo "::notice::Attempt $attempt/$WAIT_ATTEMPTS: waiting for one common latest${target:+ that serves $target}; $detail"
             if [ "$attempt" -lt "$WAIT_ATTEMPTS" ]; then sleep "$WAIT_INTERVAL"; fi
           done
-          echo "::error::Timed out waiting for npm to serve one common latest${target:+ that serves $target} for all three Classicy packages; $detail"
+          echo "::error::Timed out waiting for npm to serve one common latest${target:+ that serves $target} for all four Classicy packages; $detail"
           exit 1
 
-      - name: Update Classicy (@classicy/classicy, @classicy/appearance-platinum and @classicy/appearance-system7)
+      - name: Update Classicy (@classicy/classicy and its three Appearance Packages)
         run: pnpm bump:classicy
 
       - name: Check lockstep
         working-directory: packages/frontend
         run: |
-          # All three packages publish at the same version from one release.
+          # All four packages publish at the same version from one release.
           # Compare what is installed and what `--latest` wrote to package.json;
           # if any differ, do not open a PR whose peer ranges miss their core.
           out=$(node -e '
-            const names = ["@classicy/classicy", "@classicy/appearance-platinum", "@classicy/appearance-system7"];
+            const names = ["@classicy/classicy", "@classicy/appearance-platinum", "@classicy/appearance-system7", "@classicy/appearance-windows98"];
             const pkg = require("./package.json");
             const rows = names.map((n) => ({
               n,
@@ -179,7 +180,7 @@ jobs:
           ') && ok=1 || ok=0
           echo "$out" | while IFS= read -r line; do echo "::notice::$line"; done
           if [ "$ok" != 1 ]; then
-            echo "::error::The three Classicy packages are not in lockstep (installed versions and package.json ranges must all match); not opening a bump PR. $(echo "$out" | tr '\n' ';')"
+            echo "::error::The four Classicy packages are not in lockstep (installed versions and package.json ranges must all match); not opening a bump PR. $(echo "$out" | tr '\n' ';')"
             exit 1
           fi
 
@@ -189,7 +190,7 @@ jobs:
           TAG: ${{ github.event.client_payload.tag }}
         run: |
           # `pnpm update --latest` rewrites packages/frontend/package.json's
-          # ranges for all three packages in addition to the lockfile — check (and
+          # ranges for all four packages in addition to the lockfile — check (and
           # stage) both files, or the bump PR would leave package.json stale
           # and the next non-frozen `pnpm install` would revert it.
           if git diff --quiet -- pnpm-lock.yaml packages/frontend/package.json; then
@@ -219,7 +220,7 @@ jobs:
             pr=$(gh pr create \
               --base main --head "$BRANCH" \
               --title "$title" \
-              --body "Automated Classicy bump: \`@classicy/classicy\`, \`@classicy/appearance-platinum\` and \`@classicy/appearance-system7\`, together.${TAG:+ New version: \`$TAG\`.}")
+              --body "Automated Classicy bump: \`@classicy/classicy\`, \`@classicy/appearance-platinum\`, \`@classicy/appearance-system7\` and \`@classicy/appearance-windows98\`, together.${TAG:+ New version: \`$TAG\`.}")
           fi
 
           # Merge once the required checks pass; delete the branch afterwards.

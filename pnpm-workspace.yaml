@@ -21,8 +21,9 @@ overrides:
 # pnpm 11 refuses any package published within minimumReleaseAge (24h by
 # default) — a supply-chain delay that is worth keeping. Two exemptions:
 #
-# Classicy (@classicy/classicy, @classicy/appearance-platinum and
-# @classicy/appearance-system7, published together at one version) is bumped
+# Classicy (@classicy/classicy, @classicy/appearance-platinum,
+# @classicy/appearance-system7 and @classicy/appearance-windows98, published
+# together at one version) is bumped
 # to "latest" by .husky/pre-commit on EVERY commit. Without the exemption a
 # same-day release is gated twice over: the hook's `pnpm update --latest`
 # silently holds a package at its newest version older than the gate (leaving
@@ -40,6 +41,7 @@ minimumReleaseAgeExclude:
   - '@classicy/classicy'
   - '@classicy/appearance-platinum'
   - '@classicy/appearance-system7'
+  - '@classicy/appearance-windows98'
   - oxlint
   - '@oxlint/*'
 # pnpm 11 replaced onlyBuiltDependencies with this per-package map; the

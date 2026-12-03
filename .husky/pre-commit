@@ -1,8 +1,8 @@
 #!/bin/sh
 export PATH="$HOME/.local/share/mise/shims:$PATH"
-# Classicy ships as two packages released in lockstep: the core
-# (@classicy/classicy) and the Platinum look (@classicy/appearance-platinum,
-# whose peer range is ^<core version>). Bump them together, with the same
+# Classicy ships as several packages released in lockstep: the core
+# (@classicy/classicy) and the looks this app loads (Platinum, System 7 and
+# Windows 98, whose peer ranges are ^<core version>). Bump them together, with the same
 # command the bump-classicy workflow runs, or one would leave the other's peer
 # range behind.
 pnpm bump:classicy
