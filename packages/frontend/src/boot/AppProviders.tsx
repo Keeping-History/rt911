@@ -49,6 +49,14 @@ export function AppProviders({ children }: { children: ReactNode }) {
 			// straight into its own GA plugin with no gating of its own, so dev/CI/
 			// PR-preview hosts would otherwise report real hits into production GA.
 			gaMeasurementIds={isProductionHost() ? [GA_MEASUREMENT_ID] : []}
+			// The virtual clock is a playback position in a replayed day, not a
+			// running wall clock: a returning visitor resumes at the moment they
+			// left, rather than skipping ahead by however long they were away.
+			// Classicy 4 defaults to "offset" (saves the clock's lead over real
+			// time, so it keeps running while the page is closed); "absolute"
+			// keeps 3.x's behavior of saving DateAndTime.dateTime itself, which
+			// is also what anything reading the saved state expects to find.
+			clockPersistence="absolute"
 			defaultFileSystem={DefaultFileSystem}
 			defaultFileSystemMode="exclusive"
 			defaultFileSystemSeedMigrations={defaultFileSystemSeedMigrations}

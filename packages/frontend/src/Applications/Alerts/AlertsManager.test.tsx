@@ -39,7 +39,7 @@ describe("Alerts Manager control panel", () => {
 	it("registers as an Apple-menu app with no desktop icon", () => {
 		render(<AlertsManager />);
 		expect(appProps.current.id).toBe("AlertsManager.app");
-		expect(appProps.current.noDesktopIcon).toBe(true);
+		expect(appProps.current.showDesktopIcon).toBe(false);
 		expect(appProps.current.addSystemMenu).toBe(true);
 	});
 

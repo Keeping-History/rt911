@@ -671,7 +671,6 @@ export const TimeMachine: React.FC = () => {
 							labelTitle="H"
 							labelPosition="left"
 							labelSize="medium"
-							placeholder={parseInt(timeForm.hours, 10)}
 							prefillValue={parseInt(timeForm.hours, 10)}
 							onChangeFunc={(e) => setTimeForm((f) => ({ ...f, hours: e.target.value }))}
 							maxValue={24}
@@ -682,7 +681,6 @@ export const TimeMachine: React.FC = () => {
 							labelTitle="M"
 							labelPosition="left"
 							labelSize="medium"
-							placeholder={parseInt(timeForm.minutes, 10)}
 							prefillValue={parseInt(timeForm.minutes, 10)}
 							onChangeFunc={(e) => setTimeForm((f) => ({ ...f, minutes: e.target.value }))}
 							maxValue={59}
@@ -693,7 +691,6 @@ export const TimeMachine: React.FC = () => {
 							labelTitle="S"
 							labelPosition="left"
 							labelSize="medium"
-							placeholder={parseInt(timeForm.seconds, 10)}
 							prefillValue={parseInt(timeForm.seconds, 10)}
 							onChangeFunc={(e) => setTimeForm((f) => ({ ...f, seconds: e.target.value }))}
 							maxValue={59}
