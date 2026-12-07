@@ -75,7 +75,7 @@ export const AlertsManager: React.FC = () => {
 			name={APP_NAME}
 			icon={appIcon}
 			defaultWindow={WINDOW_ID}
-			noDesktopIcon={true}
+			showDesktopIcon={false}
 			addSystemMenu={true}
 			desktopIconBalloonHelp={manifestDescription(APP_ID)}
 		>

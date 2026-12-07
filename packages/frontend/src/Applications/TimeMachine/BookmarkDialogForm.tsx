@@ -89,7 +89,6 @@ export const BookmarkDialogForm: React.FC<BookmarkDialogFormProps> = ({
 					labelTitle="H"
 					labelPosition="left"
 					labelSize="medium"
-					placeholder={parseInt(parts.hours, 10)}
 					prefillValue={parseInt(parts.hours, 10)}
 					onChangeFunc={(e) => setParts((p) => ({ ...p, hours: e.target.value }))}
 					maxValue={12}
@@ -100,7 +99,6 @@ export const BookmarkDialogForm: React.FC<BookmarkDialogFormProps> = ({
 					labelTitle="M"
 					labelPosition="left"
 					labelSize="medium"
-					placeholder={parseInt(parts.minutes, 10)}
 					prefillValue={parseInt(parts.minutes, 10)}
 					onChangeFunc={(e) => setParts((p) => ({ ...p, minutes: e.target.value }))}
 					maxValue={59}
@@ -111,7 +109,6 @@ export const BookmarkDialogForm: React.FC<BookmarkDialogFormProps> = ({
 					labelTitle="S"
 					labelPosition="left"
 					labelSize="medium"
-					placeholder={parseInt(parts.seconds, 10)}
 					prefillValue={parseInt(parts.seconds, 10)}
 					onChangeFunc={(e) => setParts((p) => ({ ...p, seconds: e.target.value }))}
 					maxValue={59}

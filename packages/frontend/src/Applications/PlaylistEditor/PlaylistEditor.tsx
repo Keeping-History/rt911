@@ -4,7 +4,7 @@ import {
 	quitMenuItemHelper, useAppManagerDispatch, useClassicyFileSystem,
 } from "@classicy/classicy";
 import { manifestDescription } from "../../Components/manifestDescription";
-import { useCallback, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useAuth } from "../../Providers/Auth/AuthContext";
 import { createPlaylist } from "../../Providers/Auth/playlistApi";
 import { useMediaStream } from "../../Providers/MediaStream/useMediaStream";
@@ -83,6 +83,17 @@ function PlaylistEditorContent() {
 	}, [openPlaylist, refreshList]);
 
 	const onFocusList = useCallback(() => reveal(LIST_WINDOW), [reveal]);
+
+	// Open on the list window, not the palettes. Classicy focuses each window
+	// as it first registers, and the Tools and Settings palettes register
+	// after the list window, so the last palette would hold the focus and the
+	// list window would open inactive. Since Classicy 4, the first click in an
+	// inactive window only brings it forward, so the list's New button would
+	// need two clicks. A parent's effects run after its children's, so this
+	// lands once all three windows have registered.
+	useEffect(() => {
+		dispatch({ type: "ClassicyWindowFocus", app: { id: appId }, window: { id: LIST_WINDOW } });
+	}, [dispatch]);
 	const onFocusTools = useCallback(() => reveal(TOOLS_WINDOW_ID), [reveal]);
 	const onFocusDocument = useCallback(
 		(playlistId: string) => reveal(`playlist_doc_${playlistId}`),

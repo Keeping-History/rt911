@@ -195,7 +195,6 @@ export const PagerDecoder = () => {
 					labelTitle="Keep"
 					labelPosition="left"
 					labelSize="small"
-					placeholder={200}
 					prefillValue={settings.retentionLines}
 					onChangeFunc={(e) => updateRetention(e.target.value)}
 				/>
