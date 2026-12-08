@@ -22,10 +22,10 @@
 		"codegen": "playwright codegen"
 	},
 	"dependencies": {
-		"@classicy/appearance-platinum": "^4.5.0",
-		"@classicy/appearance-system7": "^4.5.0",
-		"@classicy/appearance-windows98": "^4.5.0",
-		"@classicy/classicy": "^4.5.0",
+		"@classicy/appearance-platinum": "^4.6.0",
+		"@classicy/appearance-system7": "^4.6.0",
+		"@classicy/appearance-windows98": "^4.6.0",
+		"@classicy/classicy": "^4.6.0",
 		"@msgpack/msgpack": "^3.1.3",
 		"@openreplay/tracker": "^19.2.0",
 		"classnames": "^2.5.1",
