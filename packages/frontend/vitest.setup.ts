@@ -76,3 +76,12 @@ try {
 		configurable: true,
 	});
 }
+
+// jsdom 31.3 implements pointer capture but only recognizes the mouse pointer
+// as active, so capturing/releasing the synthetic pointer ids that
+// fireEvent.pointer* uses throws NotFoundError. Capture has no effect on
+// jsdom's event dispatch anyway, so make it a no-op.
+if (typeof Element !== "undefined") {
+	Element.prototype.setPointerCapture = () => {};
+	Element.prototype.releasePointerCapture = () => {};
+}
