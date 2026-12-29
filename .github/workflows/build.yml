@@ -215,6 +215,28 @@ jobs:
           cache-from: type=gha,scope=frontend
           cache-to: type=gha,mode=max,scope=frontend
 
+  # Resolves the Playwright version pnpm-lock.yaml installs, so the e2e
+  # container always ships the browsers that version launches. A hand-pinned
+  # tag goes stale when Dependabot bumps @playwright/test (see #687).
+  playwright-version:
+    name: playwright-version
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.resolve.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Resolve Playwright version from the lockfile
+        id: resolve
+        run: |
+          version=$(sed -nE "s/^  '@playwright\/test@([0-9]+\.[0-9]+\.[0-9]+)':$/\1/p" pnpm-lock.yaml | sort -u)
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Expected exactly one @playwright/test version in pnpm-lock.yaml, got: '${version//$'\n'/ }'"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
   # Runs alongside frontend-typecheck/frontend-lint/frontend-test rather than
   # after them: E2E is independent of those (Playwright drives a dev server,
   # it doesn't consume tsc/oxlint output), so gating it on them only delayed
@@ -227,13 +249,19 @@ jobs:
   # preinstalled) instead of `playwright install --with-deps`, which calls
   # apt-get against the runner's azure.archive.ubuntu.com mirror — a
   # long-standing, still-open flake (actions/runner-images#11347) that can
-  # hang the step for tens of minutes with no output. Keep this tag's
-  # version in lockstep with @playwright/test in packages/frontend/package.json.
+  # hang the step for tens of minutes with no output. The tag comes from
+  # playwright-version above, so it follows the lockfile.
+  #
+  # `!cancelled()` is load-bearing: without it, a failed playwright-version
+  # would SKIP this job, and GitHub counts a skipped required check as passing.
+  # With it, the empty version yields an invalid image tag and e2e goes red.
   e2e:
     name: e2e
+    needs: [playwright-version]
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     container:
-      image: mcr.microsoft.com/playwright:v1.66.1-noble
+      image: mcr.microsoft.com/playwright:v${{ needs.playwright-version.outputs.version }}-noble
     timeout-minutes: 20
     permissions:
       contents: read
